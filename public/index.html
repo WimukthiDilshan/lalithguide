@@ -8,6 +8,9 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://winner-tours.com/">
     <meta name="theme-color" content="#0d47a1">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://winner-tours.com/">
     <meta property="og:image" content="https://winner-tours.com/images/van.jpg">
@@ -222,14 +225,9 @@
         .van-specs li { margin-bottom: 12px; font-size: 18px; display: flex; align-items: center; }
         .van-specs i { color: var(--accent-gold); margin-right: 15px; font-size: 20px; }
 
-        /* Packages Section */
+        /* Shared Section Titles */
         .section-title { text-align: center; margin: 80px 0 40px; }
-        .section-title h2 { font-size: 36px; color: var(--primary-blue); }
-        .package-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 8%; }
-        .package-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid var(--primary-blue); transition: 0.3s; }
-        .package-card:hover { transform: translateY(-10px); }
-        .package-card h3 { color: var(--primary-blue); margin-bottom: 15px; }
-
+        .section-title h2 { font-size: 36px; color: var(--primary-blue); }
         /* Gallery Section */
         .gallery-section {
             padding: 80px 8%;
@@ -683,9 +681,7 @@
             .input-group input { margin-bottom: 15px; }
             .profile-section { margin: 20px; }
             .profile-img { min-width: 0; flex-basis: 100%; }
-            .profile-text { min-width: 0; flex-basis: 100%; padding: 28px 22px; }
-            .package-grid { grid-template-columns: minmax(0, 1fr); }
-            .booking-box { margin: 50px 16px; padding: 28px 20px; }
+            .profile-text { min-width: 0; flex-basis: 100%; padding: 28px 22px; }            .booking-box { margin: 50px 16px; padding: 28px 20px; }
             .reviews-container { grid-template-columns: 1fr; }
             .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
             .lightbox-nav { font-size: 30px; padding: 10px; }
@@ -723,7 +719,6 @@
     <div class="nav-links">
         <a href="#about" onclick="closeMenu()">Driver</a>
         <a href="#van" onclick="closeMenu()">Our Van</a>
-        <a href="#tours" onclick="closeMenu()">Packages</a>
         <a href="#gallery" onclick="closeMenu()">Gallery</a>
         <a href="#reviews" onclick="closeMenu()">Reviews</a>
         <a href="#book" onclick="closeMenu()">Book</a>
@@ -785,32 +780,6 @@
                 <li><i class="fas fa-wifi"></i> On-board Wi-Fi (On Request)</li>
             </ul>
             <a class="van-book" href="#book">Plan your journey <span aria-hidden="true">&#8599;</span></a>
-        </div>
-    </div>
-</section>
-
-<section id="tours">
-    <div class="section-title">
-        <h2>Popular Tour Packages</h2>
-    </div>
-    <div class="package-grid">
-        <div class="package-card">
-            <h3>Cultural Triangle</h3>
-            <p>Explore Sigiriya, Dambulla, and Kandy. Includes historical insights and elephant safaris.</p>
-            <hr style="margin: 15px 0; opacity: 0.2;">
-            <p><strong>Price:</strong> From $70/Day</p>
-        </div>
-        <div class="package-card" style="border-top-color: var(--accent-gold);">
-            <h3>Hill Country Magic</h3>
-            <p>Nuwara Eliya, Ella, and Nine Arch Bridge. Experience the famous misty mountains.</p>
-            <hr style="margin: 15px 0; opacity: 0.2;">
-            <p><strong>Price:</strong> From $80/Day</p>
-        </div>
-        <div class="package-card">
-            <h3>Southern Sunshine</h3>
-            <p>Galle Fort, Mirissa Whale Watching, and Bentota Water Sports.</p>
-            <hr style="margin: 15px 0; opacity: 0.2;">
-            <p><strong>Price:</strong> From $75/Day</p>
         </div>
     </div>
 </section>
