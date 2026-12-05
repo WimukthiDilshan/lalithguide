@@ -128,9 +128,30 @@
         .badge { background: var(--primary-blue); color: white; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: bold; margin-bottom: 15px; display: inline-block; }
 
         /* Van Display Section */
-        .van-display { background: var(--primary-blue); color: white; padding: 80px 8%; text-align: center; }
-        .van-container { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-        .van-image img { width: 100%; border-radius: 20px; border: 5px solid var(--accent-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .van-display { background: radial-gradient(ellipse at top left, #174d86, transparent 65%), #071c36; color: white; padding: 90px 8%; text-align: center; }
+        .van-container { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+        .van-image { min-width: 0; }
+        .van-feature { position: relative; padding: 10px; border: 1px solid #ffffff30; border-radius: 26px; background: #ffffff0a; box-shadow: 0 24px 55px #0005; }
+        .van-feature img { display: block; width: 100%; height: clamp(280px, 34vw, 430px); object-fit: contain; border-radius: 18px; background: #061426; }
+        .van-photo-label { display: flex; justify-content: space-between; gap: 12px; padding: 15px 8px 5px; text-align: left; font-size: 14px; }
+        .van-photo-label span:last-child { color: var(--accent-gold); white-space: nowrap; }
+        .van-thumbnails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+        .van-thumb { padding: 5px; border: 2px solid transparent; border-radius: 14px; background: #ffffff0d; color: #d9e8fc; cursor: pointer; transition: transform .2s, border-color .2s; }
+        .van-thumb img { display: block; width: 100%; height: 80px; object-fit: cover; border-radius: 8px; }
+        .van-thumb span { display: block; padding: 7px 0 3px; font-size: 12px; }
+        .van-thumb[aria-pressed="true"] { border-color: var(--accent-gold); background: #ffc10715; color: var(--accent-gold); }
+        .van-thumb:hover { transform: translateY(-4px); }
+        .van-thumb:focus-visible, .van-book:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+        .van-eyebrow { display: inline-block; color: var(--accent-gold); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+        .van-specs .van-intro { color: #c5d7eb; margin-bottom: 26px; }
+        .van-specs li { padding: 12px 0; border-bottom: 1px solid #ffffff15; }
+        .van-book { display: inline-flex; gap: 25px; align-items: center; margin-top: 26px; background: var(--accent-gold); color: #071c36; padding: 14px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+        @media (max-width: 768px) {
+            .van-display { padding: 60px 6%; }
+            .van-specs { margin-top: 30px; }
+            .van-thumb img { height: 65px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .van-thumb { transition: none; } }
         .van-specs { text-align: left; }
         .van-specs h2 { color: var(--accent-gold); font-size: 32px; margin-bottom: 20px; }
         .van-specs ul { list-style: none; }
@@ -196,6 +217,39 @@
         }
 
         /* Lightbox */
+        .gallery-grid {
+            display: block;
+            position: relative;
+            height: clamp(280px, 42vw, 440px);
+            perspective: 1100px;
+            overflow: hidden;
+        }
+        .gallery-item {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 64%;
+            height: calc(100% - 50px);
+            padding: 0;
+            border: 4px solid white;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) scale(.7);
+            transition: transform .8s ease, opacity .8s ease;
+        }
+        .gallery-item.is-active { opacity: 1; z-index: 3; pointer-events: auto; transform: translateX(-50%); }
+        .gallery-item.is-previous { opacity: .65; z-index: 2; transform: translateX(-115%) scale(.8) rotateY(22deg); }
+        .gallery-item.is-next { opacity: .65; z-index: 2; transform: translateX(15%) scale(.8) rotateY(-22deg); }
+        .gallery-item:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 4px; }
+        .gallery-controls { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .gallery-controls button { border: 0; border-radius: 30px; padding: 12px 18px; background: var(--primary-blue); color: white; cursor: pointer; }
+        .gallery-controls button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+        .gallery-count { min-width: 45px; text-align: center; color: var(--primary-blue); font-weight: bold; }
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-item, .gallery-item img, .gallery-overlay { transition: none; }
+        }
+
         .lightbox {
             display: none;
             position: fixed;
@@ -244,6 +298,26 @@
         .lightbox-next { right: 20px; }
 
         /* Reviews Section */
+        .review-button { padding: 13px 24px; border: 0; border-radius: 30px; background: var(--primary-blue); color: white; font: inherit; font-weight: 600; cursor: pointer; }
+        .review-dialog { margin: auto; width: min(560px, 94vw); max-height: 90dvh; padding: 28px; border: 0; border-radius: 22px; color: var(--dark-text); box-shadow: 0 24px 80px #001b4655; }
+        .review-dialog::backdrop { background: #041d43b3; backdrop-filter: blur(5px); }
+        .review-dialog h2 { color: var(--primary-blue); }
+        .review-dialog-close { float: right; border: 0; background: #eef3fa; border-radius: 50%; width: 40px; height: 40px; font-size: 25px; cursor: pointer; }
+        #reviewForm { display: grid; gap: 16px; margin-top: 22px; }
+        #reviewForm label { display: block; font-weight: 600; }
+        #reviewForm input:not([type="radio"]), #reviewForm textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; border: 1px solid #bccde1; border-radius: 10px; font: inherit; background: white; color: var(--dark-text); }
+        #reviewForm textarea { resize: vertical; }
+        .rating-picker { border: 0; }
+        .rating-picker legend { font-weight: 600; }
+        .rating-options { display: flex; gap: 10px; margin-top: 5px; }
+        #reviewForm .rating-option { position: relative; cursor: pointer; }
+        .rating-option input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .rating-option span { display: block; font-size: 36px; color: #bac6d5; line-height: 1.4; }
+        .rating-option.is-selected span { color: #e9a400; }
+        .rating-option input:focus-visible + span { outline: 2px solid var(--primary-blue); border-radius: 5px; }
+        .review-help { font-size: 13px; color: #52647a; font-weight: 400; }
+        .review-send { background: #12823e; }
+        #reviewStatus { font-size: 14px; }
         .reviews-section {
             padding: 80px 8%;
             background: var(--white);
@@ -599,11 +673,29 @@
 <section class="van-display" id="van">
     <div class="van-container">
         <div class="van-image">
-            <img src="images/van.jpg" alt="Winner Tours Blue KDH High Roof Van">
+            <figure class="van-feature">
+                <img id="vanFeaturedImage" src="images/van2.jpeg" alt="Exterior of the blue Toyota KDH high-roof van" loading="lazy">
+                <figcaption class="van-photo-label"><span id="vanPhotoCaption" aria-live="polite">Our signature Blue KDH</span><span id="vanPhotoCount">01 / 04</span></figcaption>
+            </figure>
+            <div class="van-thumbnails" role="group" aria-label="Choose a van photo">
+                <button type="button" class="van-thumb" aria-pressed="true" data-caption="Our signature Blue KDH" aria-controls="vanFeaturedImage">
+                    <img src="images/van2.jpeg" alt="Exterior of the blue Toyota KDH high-roof van" loading="lazy"><span>Exterior</span>
+                </button>
+                <button type="button" class="van-thumb" aria-pressed="false" data-caption="Step inside and settle in" aria-controls="vanFeaturedImage">
+                    <img src="images/van1.jpeg" alt="Passenger seating and spacious aisle inside the van" loading="lazy"><span>Seating</span>
+                </button>
+                <button type="button" class="van-thumb" aria-pressed="false" data-caption="Comfort for the journey" aria-controls="vanFeaturedImage">
+                    <img src="images/van3.jpeg" alt="Ceiling-mounted screen and air conditioning inside the van" loading="lazy"><span>On board</span>
+                </button>
+                <button type="button" class="van-thumb" aria-pressed="false" data-caption="Travel with Winner Tours" aria-controls="vanFeaturedImage">
+                    <img src="images/van.jpg" alt="Winner Tours Blue KDH van" loading="lazy"><span>Our van</span>
+                </button>
+            </div>
         </div>
         <div class="van-specs">
+            <span class="van-eyebrow">Your journey, in comfort</span>
             <h2>Our Luxury Blue KDH</h2>
-            <p style="margin-bottom: 25px; opacity: 0.9;">Travel in style and comfort with our signature Blue High-Roof Toyota KDH.</p>
+            <p class="van-intro">From coastal roads to hill-country escapes, enjoy Sri Lanka from the comfort of our signature high-roof Toyota KDH. Take a look inside your ride.</p>
             <ul>
                 <li><i class="fas fa-users"></i> Seats 9 to 14 Passengers</li>
                 <li><i class="fas fa-snowflake"></i> Dual Powerful Air Conditioning</li>
@@ -611,6 +703,7 @@
                 <li><i class="fas fa-suitcase"></i> Huge Space for Luggage</li>
                 <li><i class="fas fa-wifi"></i> On-board Wi-Fi (On Request)</li>
             </ul>
+            <a class="van-book" href="#book">Plan your journey <span aria-hidden="true">&#8599;</span></a>
         </div>
     </div>
 </section>
@@ -650,6 +743,12 @@
     <div class="gallery-grid" id="galleryGrid">
         <!-- Gallery items will be loaded here -->
     </div>
+    <div class="gallery-controls" aria-label="Gallery controls">
+        <button type="button" id="galleryPrevious" aria-label="Previous photo">&#10094;</button>
+        <span class="gallery-count" id="galleryCount"></span>
+        <button type="button" id="galleryNext" aria-label="Next photo">&#10095;</button>
+        <button type="button" id="galleryPlay" aria-pressed="false">Pause rotation</button>
+    </div>
 </section>
 
 <!-- Lightbox -->
@@ -667,6 +766,7 @@
     <div class="section-title">
         <h2>What Our Travelers Say</h2>
         <p style="text-align: center; color: var(--dark-text); opacity: 0.7; margin-top: 10px;">Real experiences from real travelers</p>
+        <button type="button" class="review-button" id="addReview" style="margin-top: 22px;">&#9733; Add Review</button>
     </div>
     <div class="reviews-container">
         <div class="review-card">
@@ -740,6 +840,30 @@
     </div>
 </section>
 
+<dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewDialogTitle">
+    <button type="button" class="review-dialog-close" id="closeReview" aria-label="Close review form">&times;</button>
+    <h2 id="reviewDialogTitle">Share your experience</h2>
+    <p class="review-help">Tell us about your journey with Winner Tours.</p>
+    <form id="reviewForm">
+        <fieldset class="rating-picker">
+            <legend>Your star rating *</legend>
+            <div class="rating-options">
+                <label class="rating-option"><input type="radio" name="rating" value="1" required aria-label="1 star"><span aria-hidden="true">&#9733;</span></label>
+                <label class="rating-option"><input type="radio" name="rating" value="2" aria-label="2 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label class="rating-option"><input type="radio" name="rating" value="3" aria-label="3 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label class="rating-option"><input type="radio" name="rating" value="4" aria-label="4 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label class="rating-option"><input type="radio" name="rating" value="5" aria-label="5 stars"><span aria-hidden="true">&#9733;</span></label>
+            </div>
+        </fieldset>
+        <label>Your name *<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>Country *<input name="country" autocomplete="country-name" maxlength="80" required></label>
+        <label>Your review *<textarea name="review" rows="4" maxlength="1500" required placeholder="What did you enjoy about your tour?"></textarea></label>
+        <p class="review-help">Opens WhatsApp to 076 999 5512 with your review ready. Tap Send in WhatsApp to submit it.</p>
+        <button type="submit" id="shareReview" class="review-button review-send">Share Review</button>
+        <p id="reviewStatus" role="status"></p>
+    </form>
+</dialog>
+
 <section id="book">
     <div class="booking-box">
         <h2 style="text-align: center; color: var(--primary-blue); margin-bottom: 30px;">Request Your Booking</h2>
@@ -765,7 +889,7 @@
 <footer>
     <h2>WINNER TOURS SRI LANKA</h2>
     <p>Professional Van Hire with Driver Lalith Samantha </p>
-    <p style="margin-top: 20px; opacity: 0.6;">© 2025 Winner Tours. Registered Tourist Transport Provider.</p>
+    <p style="margin-top: 20px; opacity: 0.6;">© 2026 Winner Tours. Registered Tourist Transport Provider.</p>
 </footer>
 
 <a href="https://wa.me/94769995512" class="whatsapp-float" target="_blank">
@@ -773,15 +897,57 @@
 </a>
 
 <script>
+    const vanThumbnails = document.querySelectorAll('.van-thumb');
+    vanThumbnails.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            const photo = button.querySelector('img');
+            const featured = document.getElementById('vanFeaturedImage');
+            featured.src = photo.getAttribute('src');
+            featured.alt = photo.alt;
+            document.getElementById('vanPhotoCaption').textContent = button.dataset.caption;
+            document.getElementById('vanPhotoCount').textContent = `${String(index + 1).padStart(2, '0')} / ${String(vanThumbnails.length).padStart(2, '0')}`;
+            vanThumbnails.forEach(thumbnail => thumbnail.setAttribute('aria-pressed', String(thumbnail === button)));
+        });
+    });
+
+    const reviewDialog = document.getElementById('reviewDialog');
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewStatus = document.getElementById('reviewStatus');
+    document.getElementById('addReview').onclick = () => reviewDialog.showModal();
+    document.getElementById('closeReview').onclick = () => reviewDialog.close();
+    reviewForm.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', () => {
+            reviewForm.querySelectorAll('.rating-option').forEach(label => {
+                label.classList.toggle('is-selected', Number(label.querySelector('input').value) <= Number(input.value));
+            });
+        });
+    });
+    reviewForm.querySelectorAll('input:not([type="radio"]):not([type="file"]), textarea').forEach(input => {
+        input.addEventListener('input', () => input.setCustomValidity(input.value.trim() ? '' : 'Please fill in this field.'));
+    });
+    function buildReviewMessage(name, country, rating, review) {
+        return ['New Winner Tours Review', `Name: ${name.trim()}`, `Country: ${country.trim()}`,
+            `Rating: ${'\u2605'.repeat(Number(rating))} (${rating}/5)`, '', 'Review:', review.trim()].join('\n');
+    }
+    reviewForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!reviewForm.reportValidity()) return;
+        const data = new FormData(reviewForm);
+        const message = buildReviewMessage(data.get('name'), data.get('country'), data.get('rating'), data.get('review'));
+        const url = `https://wa.me/94769995512?text=${encodeURIComponent(message)}`;
+        reviewStatus.textContent = 'Opening WhatsApp. Tap Send in the chat to submit your review.';
+        window.location.href = url;
+    });
+
     // Gallery Images - Add all images from your images folder
     const galleryImages = [
         { src: 'images/gallery1.jpg', title: 'sample image' },
         { src: 'images/gallery2.jpg', title: 'sample image' },
         { src: 'images/gallery3.jpg', title: 'sample image' },
         { src: 'images/gallery4.jpg', title: 'sample image' },
-        //{ src: 'images/gallery5.jpg', title: 'Mirissa Beach' },
-        //{ src: 'images/gallery6.jpg', title: 'Temple of Tooth Kandy' },
-        //{ src: 'images/gallery7.jpg', title: 'Scenic Mountain Roads' },
+        { src: 'images/gallery5.jpeg', title: 'Tour Photo 5' },
+        { src: 'images/gallery6.jpeg', title: 'Tour Photo 6' },
+        { src: 'images/gallery7.jpeg', title: 'Tour Photo 7' },
         //{ src: 'images/gallery8.jpg', title: 'Safari Adventures' },
         //{ src: 'images/gallery9.jpg', title: 'Waterfall Wonders' }
     ];
@@ -790,17 +956,49 @@
     function loadGallery() {
         const galleryGrid = document.getElementById('galleryGrid');
         galleryImages.forEach((image, index) => {
-            const galleryItem = document.createElement('div');
+            const galleryItem = document.createElement('button');
+            galleryItem.type = 'button';
+            galleryItem.setAttribute('aria-label', `Open tour photo ${index + 1}`);
             galleryItem.className = 'gallery-item';
             galleryItem.onclick = () => openLightbox(index);
             galleryItem.innerHTML = `
                 <img src="${image.src}" alt="${image.title}" onerror="this.src='images/placeholder.jpg'">
-                <div class="gallery-overlay">
-                    <h4>${image.title}</h4>
-                </div>
+                <div class="gallery-overlay" aria-hidden="true" style="height: 80px;"></div>
             `;
             galleryGrid.appendChild(galleryItem);
         });
+        let active = 0;
+        let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let hovering = false;
+        const cards = Array.from(galleryGrid.children);
+        const playButton = document.getElementById('galleryPlay');
+        function renderGallery() {
+            cards.forEach((card, index) => {
+                card.classList.toggle('is-active', index === active);
+                card.classList.toggle('is-previous', index === (active + cards.length - 1) % cards.length);
+                card.classList.toggle('is-next', index === (active + 1) % cards.length);
+                card.tabIndex = index === active ? 0 : -1;
+                card.setAttribute('aria-hidden', String(index !== active));
+            });
+            document.getElementById('galleryCount').textContent = `${active + 1} / ${cards.length}`;
+            playButton.textContent = paused ? 'Play rotation' : 'Pause rotation';
+            playButton.setAttribute('aria-pressed', String(paused));
+        }
+        function moveGallery(direction) {
+            active = (active + direction + cards.length) % cards.length;
+            renderGallery();
+        }
+        document.getElementById('galleryPrevious').onclick = () => moveGallery(-1);
+        document.getElementById('galleryNext').onclick = () => moveGallery(1);
+        playButton.onclick = () => { paused = !paused; renderGallery(); };
+        galleryGrid.addEventListener('mouseenter', () => { hovering = true; });
+        galleryGrid.addEventListener('mouseleave', () => { hovering = false; });
+        setInterval(() => {
+            if (!paused && !hovering && !document.hidden &&
+                !document.getElementById('gallery').contains(document.activeElement) &&
+                !document.getElementById('lightbox').classList.contains('active')) moveGallery(1);
+        }, 4000);
+        renderGallery();
     }
 
     // Lightbox functionality
